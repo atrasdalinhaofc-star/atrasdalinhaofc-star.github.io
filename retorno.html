@@ -1,0 +1,17 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Autorização do TikTok · Atrás da Linha</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:2.5rem auto;padding:0 1rem;line-height:1.6;color:#222;background:#faf6ee}
+h1{border-bottom:3px solid #b23a2a;padding-bottom:.3rem}a{color:#b23a2a}code{background:#eee;padding:.1rem .3rem}
+nav a{margin-right:1rem}footer{margin-top:3rem;font-size:.85rem;color:#666}</style></head><body><nav><a href="index.html">Início</a><a href="termos.html">Termos de Serviço</a><a href="privacidade.html">Política de Privacidade</a></nav><h1>Autorização do TikTok</h1>
+<p id="ok" hidden>Copie o código abaixo e cole no terminal onde o <code>tiktok_login.py</code> está esperando.
+<strong>Não mostre este código a ninguém.</strong></p>
+<p id="cod" style="font-family:monospace;word-break:break-all;background:#fff;border:1px solid #ccc;padding:.7rem" hidden></p>
+<p id="est" hidden></p>
+<p id="erro" hidden></p>
+<p id="vazio">Esta página só é usada no momento de autorizar o aplicativo no TikTok.</p><footer>Atrás da Linha · contato: atrasdalinhaofc@gmail.com</footer>
+<script>
+(function(){var q=new URLSearchParams(location.search);var c=q.get('code'),s=q.get('state'),e=q.get('error');
+function $(i){return document.getElementById(i)}
+if(e){$('vazio').hidden=true;$('erro').hidden=false;$('erro').textContent='O TikTok devolveu um erro: '+e+' '+(q.get('error_description')||'');return}
+if(c){$('vazio').hidden=true;$('ok').hidden=false;$('cod').hidden=false;$('cod').textContent=c;
+if(s){$('est').hidden=false;$('est').textContent='Estado (state): '+s}}
+if(history.replaceState&&(c||e)){history.replaceState(null,'',location.pathname)}})();
+</script></body></html>
